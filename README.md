@@ -13,19 +13,19 @@ Con datos de 4.687 asteroides de la NASA comparo tres modelos que intentan prede
 
 | Modelo | AUC |
 |---|---|
-| Regresión logística | 0,8143 |
-| Árbol de decisión | 0,9934 |
-| Random Forest | 0,9997 |
+| Regresión logística | 0,7608 |
+| Árbol de decisión | 0,9888 |
+| Random Forest | 0,99999 (la gráfica lo redondea a 1,0) |
 
 ![Curva ROC de los tres modelos](asteroides/img/curva-roc.png)
 
-Solo el 16 % de los asteroides son peligrosos. Un modelo que dijera siempre "no" acertaría el 84 % y no serviría para nada. Por eso no me fijo en el acierto total, sino en **cuántos peligrosos se escapan**. Al Random Forest se le escapa uno.
+Solo el 16 % de los asteroides son peligrosos. Un modelo que dijera siempre "no" acertaría el 84 % y no serviría para nada. Por eso no me fijo en el acierto total, sino en **cuántos peligrosos se escapan**. Al Random Forest no se le escapa ninguno, y da dos falsas alarmas.
 
 ![Matriz de confusión del Random Forest](asteroides/img/matriz-confusion.png)
 
 ### Un resultado demasiado bueno
 
-Un AUC de 0,9997 hace sospechar, y hay una explicación. La NASA [llama peligroso](https://cneos.jpl.nasa.gov/about/neo_groups.html) a un asteroide según dos medidas: lo cerca que pasa su órbita de la Tierra y su magnitud absoluta, que da idea del tamaño. **Las dos están entre los datos que recibe el modelo.**
+Un AUC casi perfecto hace sospechar, y hay una explicación. La NASA [llama peligroso](https://cneos.jpl.nasa.gov/about/neo_groups.html) a un asteroide según dos medidas: lo cerca que pasa su órbita de la Tierra y su magnitud absoluta, que da idea del tamaño. **Las dos están entre los datos que recibe el modelo.**
 
 El modelo no predice un peligro: vuelve a descubrir la regla con la que se puso la etiqueta. Lo compruebo en `comprobar_regla.py`: esas dos condiciones, sin ningún modelo, coinciden con la etiqueta en el 99,55 % de los casos.
 
