@@ -1,0 +1,12 @@
+__pycache__/
+venv/
+.venv/
+.idea/
+.vscode/
+
+# Los datos se descargan de Kaggle
+*.csv
+*.wav
+fold*/
+*.keras
+*.h5
